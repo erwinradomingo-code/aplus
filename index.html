@@ -1,286 +1,446 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>A+ Dental Clinic | Creating Healthy & Beautiful Smiles</title>
-
-<meta name="description"
-content="A+ Dental Clinic in Santa Cruz, Laguna provides braces, fillings, dental cleaning, tooth extraction, and quality dental care for the whole family.">
+<title>A+ Dental Clinic | Smile with Confidence</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<link
-rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
 
-<link
-rel="stylesheet"
-href="css/style.css">
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#ffffff;
+color:#333;
+overflow-x:hidden;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+:root{
+--gold:#c8a04d;
+--dark:#222;
+--light:#fafafa;
+}
+
+/* NAVIGATION */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 10%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(15px);
+box-shadow:0 5px 20px rgba(0,0,0,.05);
+z-index:999;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+font-family:'Cormorant Garamond',serif;
+color:var(--gold);
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:#444;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:var(--gold);
+}
+
+.btn{
+padding:12px 28px;
+background:var(--gold);
+color:white;
+text-decoration:none;
+border-radius:40px;
+font-weight:600;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+padding:0 10%;
+background:
+linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.75)),
+url("https://images.unsplash.com/photo-1588776814546-1ffcf47267a2?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+}
+
+.hero-content{
+max-width:650px;
+}
+
+.hero h1{
+font-size:70px;
+font-family:'Cormorant Garamond',serif;
+color:#222;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero span{
+color:var(--gold);
+}
+
+.hero p{
+font-size:18px;
+line-height:1.8;
+margin-bottom:40px;
+color:#555;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+}
+
+.secondary-btn{
+padding:12px 30px;
+border:2px solid var(--gold);
+border-radius:40px;
+text-decoration:none;
+color:var(--gold);
+font-weight:600;
+}
+
+/* FEATURES */
+
+section{
+padding:100px 10%;
+}
+
+.title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.title h2{
+font-size:48px;
+font-family:'Cormorant Garamond',serif;
+color:#222;
+}
+
+.title p{
+margin-top:15px;
+color:#666;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+margin-bottom:15px;
+color:var(--gold);
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:25px;
+}
+
+.about h2{
+font-size:50px;
+font-family:'Cormorant Garamond',serif;
+margin-bottom:20px;
+}
+
+.about p{
+line-height:1.8;
+margin-bottom:15px;
+}
+
+/* CTA */
+
+.cta{
+background:linear-gradient(135deg,#c8a04d,#e0bf70);
+color:white;
+text-align:center;
+border-radius:25px;
+padding:80px 40px;
+}
+
+.cta h2{
+font-size:48px;
+font-family:'Cormorant Garamond',serif;
+margin-bottom:20px;
+}
+
+.cta p{
+margin-bottom:35px;
+font-size:18px;
+}
+
+.cta .btn{
+background:white;
+color:var(--gold);
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+background:#222;
+color:white;
+}
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:48px;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+
+nav ul{
+display:none;
+}
+
+.hero-buttons{
+flex-direction:column;
+align-items:flex-start;
+}
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
-
-<header>
-
-<div class="container nav">
-
-<div class="logo">
-
-<i class="fa-solid fa-tooth"></i>
-
-<div>
-
-<h2>A+ Dental Clinic</h2>
-
-<span>Healthy • Beautiful • Confident Smile</span>
-
-</div>
-
-</div>
-
 <nav>
 
-<a href="index.html">Home</a>
+<div class="logo">
+A+ Dental Clinic
+</div>
 
-<a href="about.html">About</a>
+<ul>
 
-<a href="services.html">Services</a>
+<li><a href="#">Home</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Contact</a></li>
 
-<a href="gallery.html">Gallery</a>
+</ul>
 
-<a href="appointment.html">Appointment</a>
-
-<a href="contact.html">Contact</a>
+<a href="#" class="btn">Book Appointment</a>
 
 </nav>
 
-</div>
-
-</header>
-
-<!-- ================= HERO ================= -->
-
 <section class="hero">
 
-<div class="overlay"></div>
+<div class="hero-content">
 
-<div class="hero-content container">
-
-<h1>Creating Healthy & Beautiful Smiles</h1>
-
-<p>
-
-Modern dentistry with gentle care for the whole family.
-
-</p>
-
-<div class="buttons">
-
-<a href="appointment.html" class="btn">
-
-Book Appointment
-
-</a>
-
-<a href="services.html" class="btn-outline">
-
-Our Services
-
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================= FEATURES ================= -->
-
-<section class="features container">
-
-<div class="feature">
-
-<i class="fa-solid fa-award"></i>
-
-<h3>Experienced Care</h3>
+<h1>
+Creating <span>Beautiful Smiles</span><br>
+That Last a Lifetime
+</h1>
 
 <p>
-
-Professional and compassionate dental treatment.
-
+Experience exceptional dental care in a modern, comfortable, and welcoming environment. At A+ Dental Clinic, we combine advanced technology with compassionate care to help you achieve your healthiest smile.
 </p>
 
-</div>
+<div class="hero-buttons">
 
-<div class="feature">
-
-<i class="fa-solid fa-tooth"></i>
-
-<h3>Complete Dental Services</h3>
-
-<p>
-
-From preventive care to orthodontics.
-
-</p>
-
-</div>
-
-<div class="feature">
-
-<i class="fa-solid fa-heart"></i>
-
-<h3>Patient First</h3>
-
-<p>
-
-Comfortable and personalized treatment.
-
-</p>
-
-</div>
-
-</section>
-
-<!-- ================= SERVICES ================= -->
-
-<section class="home-services">
-
-<div class="container">
-
-<h2>Our Popular Services</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<i class="fa-solid fa-teeth"></i>
-
-<h3>Metal Braces</h3>
-
-<p>
-
-Starting package from ₱45,000
-
-</p>
-
-</div>
-
-<div class="card">
-
-<i class="fa-solid fa-tooth"></i>
-
-<h3>Dental Fillings</h3>
-
-<p>
-
-Starting at ₱1,000
-
-</p>
-
-</div>
-
-<div class="card">
-
-<i class="fa-solid fa-pump-medical"></i>
-
-<h3>Cleaning</h3>
-
-<p>
-
-With Fluoride Treatment
-
-</p>
-
-</div>
-
-<div class="card">
-
-<i class="fa-solid fa-hand-holding-medical"></i>
-
-<h3>Extraction</h3>
-
-<p>
-
-Safe & gentle tooth removal
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================= CTA ================= -->
-
-<section class="cta">
-
-<div class="container">
-
-<h2>Ready for a Healthier Smile?</h2>
-
-<p>
-
-Schedule your visit with A+ Dental Clinic today.
-
-</p>
-
-<a href="appointment.html" class="btn">
-
+<a href="#" class="btn">
 Book Now
-
 </a>
+
+<a href="#services" class="secondary-btn">
+Our Services
+</a>
+
+</div>
 
 </div>
 
 </section>
 
-<!-- ================= FOOTER ================= -->
+<section id="services">
+
+<div class="title">
+
+<h2>Our Services</h2>
+
+<p>Comprehensive dental care for every member of your family.</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>General Dentistry</h3>
+
+<p>
+Routine check-ups, professional cleaning, fillings, and preventive care.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Cosmetic Dentistry</h3>
+
+<p>
+Teeth whitening, veneers, smile makeovers, and aesthetic treatments.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Orthodontics</h3>
+
+<p>
+Traditional braces and clear aligners for a straighter smile.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Dental Implants</h3>
+
+<p>
+Restore missing teeth with durable and natural-looking implants.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80">
+
+<div>
+
+<h2>Why Choose A+ Dental Clinic?</h2>
+
+<p>
+Our mission is to provide exceptional dental care with honesty, compassion, and excellence.
+</p>
+
+<p>
+We use modern equipment, personalized treatment plans, and gentle techniques to ensure every visit is comfortable and stress-free.
+</p>
+
+<a href="#" class="btn">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="cta">
+
+<h2>Ready for Your Best Smile?</h2>
+
+<p>
+Book your appointment today and experience premium dental care with A+ Dental Clinic.
+</p>
+
+<a href="#" class="btn">
+Schedule Your Visit
+</a>
+
+</div>
+
+</section>
 
 <footer>
-
-<div class="container">
 
 <h3>A+ Dental Clinic</h3>
 
 <p>
-
-2nd Floor, M. Lo Bldg., Sitio Bagong Anyo,
-
-Brgy. Pagsawitan,
-
-Santa Cruz, Laguna
-
+📍 2nd Floor, M. Lo Bldg., Sitio Bagong Anyo, Brgy. Pagsawitan, Santa Cruz, Laguna
 </p>
 
 <p>
-
-© 2026 A+ Dental Clinic.
-
-All Rights Reserved.
-
+📞 +63 927  697  8343
 </p>
 
-</div>
+<p>
+© 2026 A+ Dental Clinic. All Rights Reserved.
+</p>
 
 </footer>
 
-<script src="js/app.js"></script>
-
 </body>
-
 </html>
